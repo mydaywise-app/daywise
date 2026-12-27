@@ -1,0 +1,34 @@
+/* The flowing scene: the opening and the four chapters share one stage that stays on screen while the page
+   scrolls, and the orb, the phone and the mascot travel between their places. Only for a running scene. */
+.scene-on main { max-width: none; padding-inline: 0; }
+.scene-on main > section { max-width: 1200px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
+.scene-on .scene { position: relative; height: 640lvh; }
+.scene-on .stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
+.scene-on .scene-gl, .scene-on .scene-mascot { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.scene-on .scene-mascot { z-index: 1; }
+/* Words: each chapter is one block of words on its side; the opening keeps the still page's layout. */
+.scene-on .stage section { position: absolute; z-index: 2; margin: 0; will-change: opacity, transform; }
+.scene-on .stage .chapter:not(.hero) { display: block; padding: 0; inset-block-start: 50%; inset-inline-start: 6vw; width: min(36vw, 520px); }
+.scene-on .stage .chapter.text-end { inset-inline-start: auto; inset-inline-end: 5vw; }
+.scene-on .stage .chapter > .clock, .scene-on .stage .chapter > .card, .scene-on .stage .chapter:not(.hero) > .figure { display: none; }
+.scene-on .stage .hero { inset-block-start: 0; inset-inline: 0; max-width: 1200px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
+.scene-on .stage .hero > .figure { visibility: hidden; }
+/* The still pictures stay over the live ones until the first live frame is drawn, then fade. */
+.scene-on .stage .hero > .figure.scene-still { visibility: visible; transition: opacity .45s ease; }
+.scene-on .stage .hero > .figure.scene-still.scene-gone { opacity: 0; }
+.scene-on .stage .pending { opacity: 1; transform: none; }
+/* A chapter a link moved the keyboard to is a place, not a control: no focus ring around the whole block. */
+.scene-on .stage section[tabindex="-1"]:focus { outline: none; }
+/* The phone sits over the words' layer, so it also stays over the still pictures while they fade. */
+.scene-on .stage .hero-phone { --w: 200px; position: absolute; z-index: 3; inset: 0 auto auto 0; transform-origin: 50% 50%; will-change: transform; }
+.scene-on .stage .hero-phone img + img { position: absolute; inset-block-start: calc(var(--w) * .033); inset-inline-start: calc(var(--w) * .033); width: calc(var(--w) * .934); }
+.scene-on .scene-clock { position: absolute; z-index: 2; inset-block-start: calc(var(--scene-top, 60px) + 2vh); inset-inline-start: 6vw; margin: 0;
+  font-size: clamp(56px, 8.5vw, 132px); line-height: 1; font-weight: 500; letter-spacing: -.05em; font-variant-numeric: tabular-nums; opacity: 0; }
+.scene-on .scene-clock.text-end { inset-inline-start: auto; inset-inline-end: 5vw; }
+@media (max-width: 900px) {
+  .scene-on .stage .chapter:not(.hero) { inset-block-start: calc(var(--scene-top, 60px) + 20px); inset-inline: 6vw; width: auto; }
+  .scene-on .scene-clock { display: none; }
+}
+@media (max-height: 560px) {
+  .scene-on .scene-clock { display: none; }
+}

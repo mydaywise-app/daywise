@@ -1,0 +1,22 @@
+Daywise landing page: photo credits
+Photos used under the Unsplash License (https://unsplash.com/license).
+
+bg-01: Photo by Luke Richardson on Unsplash, https://unsplash.com/photos/dI7vfR1Bqcg
+bg-04: Photo by Jakub Kriz on Unsplash, https://unsplash.com/photos/4r_tHA3gsUY
+bg-06: Photo by Radomir Moysia on Unsplash, https://unsplash.com/photos/0242bBKifTc
+bg-07: Photo by Rafael Peier on Unsplash, https://unsplash.com/photos/zWyF5d3--vg
+bg-08: Photo by Linus Nylund on Unsplash, https://unsplash.com/photos/JP23z_-dA74
+bg-10: Photo by حسن (Hasan) on Unsplash, https://unsplash.com/photos/JoqQhR3zfOc
+
+Daywise landing page: other parts
+- three.js, MIT License: assets/vendor/three-LICENSE.txt
+- The App Store badge is Apple's artwork, used under Apple's marketing guidelines.
+
+Daywise app: content credits and licences
+- Photos: the 30 quote background photos are from Unsplash, under the Unsplash License (no attribution required). Each photographer is credited in the app, in Settings, on the "Open-source licences" screen.
+- Font: Rubik, Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik), under the SIL Open Font License 1.1 (https://openfontlicense.org).
+- Character, scene art, animation and music: made for Daywise with Higgsfield AI tools, whose terms say Higgsfield claims no ownership of the outputs and does not restrict their commercial use.
+- Coach voices: AI-generated recordings, bundled in the app.
+- Videos: YouTube videos play in YouTube's official embedded player and belong to their owners. Daywise does not host or copy them, and their speakers are not affiliated with Daywise.
+- Quotes: 14 of the 14 quotes were written for Daywise. Any quote from a historical author is in the public domain and is credited to that author.
+- Open-source software: listed with its licences in the app, in Settings, on the "Open-source licences" screen.
