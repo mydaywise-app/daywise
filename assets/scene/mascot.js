@@ -13,6 +13,9 @@ const load = (src) => new Promise((resolve) => {
 /** base: the URL of site/assets/; set: 'desk' or 'phone' (smaller frames). */
 export function createMascot(canvas, base, set) {
   const ctx = canvas.getContext('2d');
+  // A spare canvas for cross-fades: the still and the clip frame are summed there ('lighter'), so where both are
+  // solid he stays solid. Drawn straight onto the scene, two see-through layers let the orb show through him.
+  const mix = document.createElement('canvas'), mctx = mix.getContext('2d');
   const poses = [];
   const loaded = [false, false, false, false];
   const frames = [[], [], [], []]; // each move's frames, filled as they load
@@ -22,14 +25,13 @@ export function createMascot(canvas, base, set) {
     .then(() => poses.every(Boolean));
   let W = 1, H = 1, DPR = 1;
 
-  function drawFrame(img, x, floor, fh, alpha, rtl) {
-    if (!img || alpha <= 0) return;
+  function drawFrame(c, img, x, floor, fh, alpha, rtl) {
     const fw = fh * 0.75;
-    ctx.save();
-    ctx.globalAlpha *= alpha;
-    if (rtl) { ctx.translate(x, 0); ctx.scale(-1, 1); ctx.translate(-x, 0); }
-    ctx.drawImage(img, x - fw / 2, floor - fh * 0.9, fw, fh);
-    ctx.restore();
+    c.save();
+    c.globalAlpha *= alpha;
+    if (rtl) { c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0); }
+    c.drawImage(img, x - fw / 2, floor - fh * 0.9, fw, fh);
+    c.restore();
   }
 
   return {
@@ -55,6 +57,8 @@ export function createMascot(canvas, base, set) {
       W = w; H = h; DPR = dpr;
       canvas.width = Math.round(W * DPR);
       canvas.height = Math.round(H * DPR);
+      mix.width = canvas.width;
+      mix.height = canvas.height;
     },
     /** m: a mascotAt result; o: the orb (for the glass); ride: how far up he floats with the orb, in pixels. */
     draw(m, rtl, ride, o) {
@@ -80,9 +84,18 @@ export function createMascot(canvas, base, set) {
         ctx.clip();
         ctx.globalAlpha = 0.94;
       }
-      for (const l of m.layers) {
-        const img = l.kind === 'pose' ? poses[l.index] : frames[l.move][l.index];
-        drawFrame(img, x, floor, fh, l.alpha, rtl);
+      const shown = m.layers.map((l) => [l.kind === 'pose' ? poses[l.index] : frames[l.move][l.index], l.alpha]).filter(([img, a]) => img && a > 0);
+      if (shown.length < 2) for (const [img, a] of shown) drawFrame(ctx, img, x, floor, fh, a, rtl);
+      else { // a cross-fade: sum the two on the spare canvas, then lay the result on the scene in one piece
+        mctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        mctx.clearRect(0, 0, W, H);
+        shown.forEach(([img, a], n) => {
+          mctx.globalCompositeOperation = n ? 'lighter' : 'source-over';
+          drawFrame(mctx, img, x, floor, fh, a, rtl);
+        });
+        mctx.globalCompositeOperation = 'source-over';
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(mix, 0, 0);
       }
       ctx.restore();
       if (inGlass) { // a touch of glass over him
